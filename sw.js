@@ -1,6 +1,6 @@
 // Service worker: tallentaa pelin laitteelle, jotta se toimii ilman nettiä.
 // Kun muutat pelin tiedostoja, kasvata VERSION-numeroa, niin puhelimet hakevat uuden version.
-const VERSION = 'v9';
+const VERSION = 'v10';
 const CACHE = `labyrintti-${VERSION}`;
 const FILES = [
   './',

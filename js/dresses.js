@@ -1,6 +1,7 @@
 // Leian mekot. Ensimmäinen on ilmainen ja aina omistettu, muut maksavat 100 kolikkoa.
 // Ostetut mekot tallennetaan tunnuksen (id) perusteella: älä muuta tunnuksia.
-// shape: 'aline' (tavallinen), 'tutu', 'gown' (pitkä juhlamekko), 'mermaid' (merenneito)
+// shape: 'aline' (tavallinen), 'tutu', 'gown' (pitkä juhlamekko), 'ballgown' (prinsessamekko),
+//        'mermaid' (merenneito) · sash = vyön väri, gem = tiaran jalokiven väri
 // pattern.type: dots, hstripes, diag, rainbow, hearts, stars, flowers, seeds, clouds,
 //               snow, sparkles, scales, paws, planets, emblem, pastelhem, checks, zigzag,
 //               sprinkles, cherries, leaves, balloons, notes
@@ -187,6 +188,42 @@ export const DRESSES = [
     id: 'hopea', name: 'Hopeatähti', price: 100,
     dress: '#c9d2e3', light: '#f2f5fa', shoes: '#8d96ab', collar: '#ffffff', shape: 'gown',
     pattern: { type: 'sparkles', color: '#ffffff' }, head: 'tiara',
+  },
+  // --- prinsessamekot (shape 'ballgown': leveä kerroksellinen helma ja vyörusetti)
+  {
+    id: 'ruusuprinsessa', name: 'Ruusuprinsessa', price: 100,
+    dress: '#ff7eb6', light: '#ffd1e6', sash: '#ffffff', shoes: '#ff4f8b', collar: '#ffffff', shape: 'ballgown',
+    pattern: { type: 'flowers', colors: ['#ff3d81', '#ffffff', '#ffb3d1'] }, head: 'tiara', gem: '#ff3d81',
+  },
+  {
+    id: 'jaaprinsessa', name: 'Jääprinsessa', price: 100,
+    dress: '#8fd3ff', light: '#e3f5ff', sash: '#ffffff', shoes: '#4a8fc4', collar: '#ffffff', shape: 'ballgown',
+    pattern: { type: 'snow', color: '#ffffff' }, head: 'tiara', gem: '#4cc9f0',
+  },
+  {
+    id: 'aamuruskoprinsessa', name: 'Aamuruskoprinsessa', price: 100,
+    dress: '#ffa94d', light: '#ffe0b8', sash: '#ff6fae', shoes: '#ff6fae', collar: '#ffe066', shape: 'ballgown',
+    pattern: { type: 'sparkles', color: '#fff3b0' }, head: 'crown',
+  },
+  {
+    id: 'liljaprinsessa', name: 'Liljaprinsessa', price: 100,
+    dress: '#b79cff', light: '#ece3ff', sash: '#ffffff', shoes: '#7b5fd6', collar: '#ffffff', shape: 'ballgown',
+    pattern: { type: 'flowers', colors: ['#ffffff', '#ffe066'] }, head: 'flowercrown',
+  },
+  {
+    id: 'helmiprinsessa', name: 'Helmiprinsessa', price: 100,
+    dress: '#fff6ea', light: '#ffe8f0', sash: '#ffb3c6', shoes: '#ffb3c6', collar: '#ffd6e4', shape: 'ballgown',
+    pattern: { type: 'dots', color: '#ffffff', size: 0.6 }, head: 'tiara', gem: '#c9b8ff',
+  },
+  {
+    id: 'tahtiprinsessa', name: 'Tähtiprinsessa', price: 100,
+    dress: '#5b3fb5', light: '#a58cf0', sash: '#ffd60a', shoes: '#ffd60a', collar: '#ffd60a', shape: 'ballgown',
+    pattern: { type: 'stars', color: '#ffd60a' }, head: 'crown',
+  },
+  {
+    id: 'keijuprinsessa', name: 'Keijuprinsessa', price: 100,
+    dress: '#7fe0c4', light: '#d6fff3', sash: '#ffffff', shoes: '#2ec2a0', collar: '#ffffff', shape: 'ballgown',
+    pattern: { type: 'sparkles', color: '#ffffff' }, wings: 'fairy', head: 'tiara', gem: '#2ec2a0',
   },
 ];
 

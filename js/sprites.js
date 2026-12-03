@@ -153,6 +153,18 @@ function dressPath(ctx, u, shape) {
     ctx.quadraticCurveTo(0, 50 * u, -27 * u, 45 * u);
     ctx.quadraticCurveTo(-21 * u, 35 * u, -15 * u, 24 * u);
     ctx.quadraticCurveTo(-14 * u, 16 * u, -11 * u, 9 * u);
+  } else if (shape === 'ballgown') {
+    ctx.moveTo(-11 * u, 9 * u);
+    ctx.lineTo(11 * u, 9 * u);
+    ctx.quadraticCurveTo(13 * u, 16 * u, 11 * u, 22 * u);
+    ctx.quadraticCurveTo(27 * u, 30 * u, 31 * u, 45 * u);
+    const n = 6, w = 62 / n;
+    for (let i = 0; i < n; i++) {
+      const x0 = 31 - i * w, x1 = x0 - w;
+      ctx.quadraticCurveTo(((x0 + x1) / 2) * u, 50 * u, x1 * u, 45 * u);
+    }
+    ctx.quadraticCurveTo(-27 * u, 30 * u, -11 * u, 22 * u);
+    ctx.quadraticCurveTo(-13 * u, 16 * u, -11 * u, 9 * u);
   } else if (shape === 'tutu') {
     ctx.moveTo(-11 * u, 9 * u);
     ctx.lineTo(11 * u, 9 * u);
@@ -209,7 +221,7 @@ function drawPattern(ctx, u, of, t) {
   const pt = of.pattern;
   if (!pt) return;
   const c = pt.color || '#ffffff';
-  const bottom = of.shape === 'gown' ? 50 : 44;
+  const bottom = of.shape === 'gown' || of.shape === 'ballgown' ? 50 : 44;
   const grid = (step, fn) => {
     let row = 0;
     for (let y = 8; y <= bottom; y += step, row++) {
@@ -762,7 +774,7 @@ function drawHeadExtra(ctx, u, of, t) {
       ctx.strokeStyle = '#d49b00';
       ctx.stroke();
       circle(ctx, 0, -40 * u, 2.3 * u);
-      ctx.fillStyle = '#ff4f8b';
+      ctx.fillStyle = of.gem || '#ff4f8b';
       ctx.fill();
       break;
     case 'crown':
@@ -827,6 +839,51 @@ function drawDressBody(ctx, u, of, t, swing, back) {
     ctx.lineWidth = 2 * u;
     ctx.strokeStyle = of.dress;
     ctx.stroke();
+  } else if (of.shape === 'ballgown') {
+    // kevyt päällyshelma kaarilla
+    ctx.beginPath();
+    ctx.moveTo(-11 * u, 22 * u);
+    ctx.quadraticCurveTo(-21 * u, 27 * u, -24 * u, 34 * u);
+    const n = 4, w = 48 / n;
+    for (let i = 0; i < n; i++) {
+      const x0 = -24 + i * w, x1 = x0 + w;
+      ctx.quadraticCurveTo(((x0 + x1) / 2) * u, 39 * u, x1 * u, 34 * u);
+    }
+    ctx.quadraticCurveTo(21 * u, 27 * u, 11 * u, 22 * u);
+    ctx.closePath();
+    ctx.globalAlpha = 0.7;
+    ctx.fillStyle = of.light;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = 1.4 * u;
+    ctx.strokeStyle = rgba('#ffffff', 0.8);
+    ctx.stroke();
+    // helman pitsi
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const x0 = -29 + i * (58 / 6), x1 = x0 + 58 / 6;
+      ctx.moveTo(x0 * u, 43 * u);
+      ctx.quadraticCurveTo(((x0 + x1) / 2) * u, 47 * u, x1 * u, 43 * u);
+    }
+    ctx.strokeStyle = of.light;
+    ctx.lineWidth = 2.2 * u;
+    ctx.stroke();
+    // vyö ja rusetti
+    ctx.beginPath();
+    ctx.moveTo(-11.5 * u, 21 * u);
+    ctx.quadraticCurveTo(0, 23.5 * u, 11.5 * u, 21 * u);
+    ctx.strokeStyle = of.sash || of.light;
+    ctx.lineWidth = 3.2 * u;
+    ctx.stroke();
+    if (!back) {
+      ctx.fillStyle = of.sash || of.light;
+      ellipse(ctx, -4 * u, 22 * u, 4 * u, 2.6 * u, -0.4);
+      ctx.fill();
+      ellipse(ctx, 4 * u, 22 * u, 4 * u, 2.6 * u, 0.4);
+      ctx.fill();
+      circle(ctx, 0, 22.3 * u, 1.8 * u);
+      ctx.fill();
+    }
   } else if (of.shape === 'mermaid') {
     finPath(ctx, u, swing * 2);
     ctx.fillStyle = of.light;
