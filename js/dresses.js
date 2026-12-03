@@ -2,9 +2,10 @@
 // Ostetut mekot tallennetaan tunnuksen (id) perusteella: älä muuta tunnuksia.
 // shape: 'aline' (tavallinen), 'tutu', 'gown' (pitkä juhlamekko), 'mermaid' (merenneito)
 // pattern.type: dots, hstripes, diag, rainbow, hearts, stars, flowers, seeds, clouds,
-//               snow, sparkles, scales, paws, planets, emblem, pastelhem
+//               snow, sparkles, scales, paws, planets, emblem, pastelhem, checks, zigzag,
+//               sprinkles, cherries, leaves, balloons, notes
 // head: antennae, leaves, bigbow, catears, spikes, starclip, snowclip, shellclip,
-//       flowercrown, horn, tiara, crown
+//       flowercrown, horn, tiara, crown, bunnyears, bearears, moonclip, elfhat
 // wings: bee, fairy, butterfly · cape: viitan väri
 export const DRESSES = [
   {
@@ -115,6 +116,77 @@ export const DRESSES = [
     id: 'kulta', name: 'Kultainen juhlamekko', price: 100,
     dress: '#f4c430', light: '#fff1a8', shoes: '#d49b00', collar: '#ffffff', shape: 'gown',
     pattern: { type: 'sparkles', color: '#ffffff' }, head: 'crown',
+  },
+  // --- toinen erä
+  {
+    id: 'kirsikka', name: 'Kirsikka', price: 100,
+    dress: '#ffffff', light: '#ffd6dc', shoes: '#e63946', collar: '#ffd6dc',
+    pattern: { type: 'cherries', color: '#e63946' }, head: 'bigbow', headColor: '#e63946',
+  },
+  {
+    id: 'vesimeloni', name: 'Vesimeloni', price: 100,
+    dress: '#ff5d73', light: '#7ed957', shoes: '#3fae5a', collar: '#7ed957',
+    pattern: { type: 'seeds', color: '#2b2d42' },
+  },
+  {
+    id: 'piknik', name: 'Piknikmekko', price: 100,
+    dress: '#ffffff', light: '#ffb3bd', shoes: '#e63946', collar: '#ffffff',
+    pattern: { type: 'checks', color: '#ff4d6d' }, head: 'bigbow', headColor: '#ff4d6d',
+  },
+  {
+    id: 'pupu', name: 'Pupu', price: 100,
+    dress: '#fdf6ff', light: '#ffd6e8', shoes: '#ff9ec7', collar: '#ffb3c6',
+    pattern: { type: 'dots', color: '#ffc2dc', size: 0.7 }, head: 'bunnyears', headColor: '#ffffff',
+  },
+  {
+    id: 'panda', name: 'Panda', price: 100,
+    dress: '#ffffff', light: '#3d3d4e', shoes: '#2b2d42', collar: '#2b2d42',
+    pattern: { type: 'paws', color: '#2b2d42' }, head: 'bearears', headColor: '#2b2d42',
+  },
+  {
+    id: 'nalle', name: 'Nalle', price: 100,
+    dress: '#c68b59', light: '#ecc9a2', shoes: '#7a4a2a', collar: '#ecc9a2',
+    pattern: { type: 'hearts', color: '#ecc9a2' }, head: 'bearears', headColor: '#a8693d',
+  },
+  {
+    id: 'syksy', name: 'Syksyn lehdet', price: 100,
+    dress: '#ffe8b8', light: '#ffb703', shoes: '#9d4a12', collar: '#e85d04',
+    pattern: { type: 'leaves' },
+  },
+  {
+    id: 'ilmapallo', name: 'Ilmapallot', price: 100,
+    dress: '#fff6c7', light: '#ffe066', shoes: '#3a86ff', collar: '#ffffff',
+    pattern: { type: 'balloons' },
+  },
+  {
+    id: 'musiikki', name: 'Musiikki', price: 100,
+    dress: '#b8a6ff', light: '#e2d9ff', shoes: '#5b4bb5', collar: '#ffffff',
+    pattern: { type: 'notes', color: '#3d2f7a' }, head: 'starclip',
+  },
+  {
+    id: 'siksak', name: 'Siksak', price: 100,
+    dress: '#19b5a5', light: '#a6f0e6', shoes: '#ff9f1c', collar: '#ffffff',
+    pattern: { type: 'zigzag', color: '#ffffff' },
+  },
+  {
+    id: 'jaatelo', name: 'Jäätelö', price: 100,
+    dress: '#ffc8e4', light: '#fff0f7', shoes: '#ff6fae', collar: null, shape: 'tutu',
+    pattern: { type: 'sprinkles' }, head: 'bigbow', headColor: '#ff6fae',
+  },
+  {
+    id: 'kuu', name: 'Kuutamo', price: 100,
+    dress: '#1f2a5c', light: '#3b4a8f', shoes: '#ffe066', collar: '#ffe066', shape: 'gown',
+    pattern: { type: 'stars', color: '#fff3b0' }, head: 'moonclip',
+  },
+  {
+    id: 'tonttu', name: 'Joulutonttu', price: 100,
+    dress: '#d62839', light: '#ffffff', shoes: '#2f8f47', collar: '#ffffff',
+    pattern: { type: 'snow', color: '#ffffff' }, head: 'elfhat', headColor: '#d62839',
+  },
+  {
+    id: 'hopea', name: 'Hopeatähti', price: 100,
+    dress: '#c9d2e3', light: '#f2f5fa', shoes: '#8d96ab', collar: '#ffffff', shape: 'gown',
+    pattern: { type: 'sparkles', color: '#ffffff' }, head: 'tiara',
   },
 ];
 

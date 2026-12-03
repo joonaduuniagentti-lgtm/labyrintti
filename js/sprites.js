@@ -350,6 +350,100 @@ function drawPattern(ctx, u, of, t) {
       ctx.fillStyle = c;
       ctx.fill();
       break;
+    case 'checks':
+      ctx.fillStyle = c;
+      for (let y = 6; y < bottom; y += 8) ctx.fillRect(-36 * u, y * u, 72 * u, 4 * u);
+      ctx.globalAlpha = 0.55;
+      for (let x = -36; x < 36; x += 8) ctx.fillRect(x * u, 0, 4 * u, 52 * u);
+      ctx.globalAlpha = 1;
+      break;
+    case 'zigzag':
+      ctx.strokeStyle = c;
+      ctx.lineWidth = 2.6 * u;
+      for (let y = 14; y < bottom; y += 9) {
+        ctx.beginPath();
+        for (let x = -36, k = 0; x <= 36; x += 5, k++) {
+          const yy = (y + (k % 2 ? 3 : 0)) * u;
+          if (k) ctx.lineTo(x * u, yy); else ctx.moveTo(x * u, yy);
+        }
+        ctx.stroke();
+      }
+      break;
+    case 'sprinkles': {
+      const cols = ['#ff5fa2', '#4cc9f0', '#ffd23f', '#80ed99', '#b28dff', '#ffffff'];
+      ctx.lineWidth = 1.6 * u;
+      grid(6, (x, y, row, gx) => {
+        const a = ((gx * 7 + row * 13) % 10) / 10 * Math.PI;
+        ctx.strokeStyle = cols[Math.abs(Math.round(gx) + row) % cols.length];
+        ctx.beginPath();
+        ctx.moveTo(x - Math.cos(a) * 1.8 * u, y - Math.sin(a) * 1.8 * u);
+        ctx.lineTo(x + Math.cos(a) * 1.8 * u, y + Math.sin(a) * 1.8 * u);
+        ctx.stroke();
+      });
+      break;
+    }
+    case 'cherries':
+      grid(11, (x, y) => {
+        ctx.strokeStyle = '#2f8f47';
+        ctx.lineWidth = 1 * u;
+        ctx.beginPath();
+        ctx.moveTo(x - 2 * u, y + 1 * u);
+        ctx.quadraticCurveTo(x - 1 * u, y - 4 * u, x + 1.5 * u, y - 4.5 * u);
+        ctx.moveTo(x + 2.2 * u, y + 1.5 * u);
+        ctx.quadraticCurveTo(x + 2 * u, y - 2 * u, x + 1.5 * u, y - 4.5 * u);
+        ctx.stroke();
+        ctx.fillStyle = c;
+        circle(ctx, x - 2 * u, y + 1.8 * u, 2 * u);
+        ctx.fill();
+        circle(ctx, x + 2.2 * u, y + 2.3 * u, 2 * u);
+        ctx.fill();
+      });
+      break;
+    case 'leaves': {
+      const cols = pt.colors || ['#ffb703', '#e85d04', '#9d0208'];
+      grid(10, (x, y, row, gx) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(((gx + row * 3) % 5) * 0.7);
+        ellipse(ctx, 0, 0, 1.8 * u, 3.4 * u);
+        ctx.fillStyle = cols[Math.abs(Math.round(gx / 10) + row) % cols.length];
+        ctx.fill();
+        ctx.restore();
+      });
+      break;
+    }
+    case 'balloons': {
+      const cols = ['#ff4d6d', '#3a86ff', '#2ec27e', '#ffbe0b', '#9b5de5'];
+      [[-6, 15], [7, 20], [-1, 28], [-12, 32], [12, 33]].forEach(([bx, by], i) => {
+        ctx.beginPath();
+        ctx.moveTo(bx * u, (by + 4.5) * u);
+        ctx.quadraticCurveTo((bx + 1.5) * u, (by + 7) * u, bx * u, (by + 10) * u);
+        ctx.strokeStyle = '#7a6bb5';
+        ctx.lineWidth = 0.8 * u;
+        ctx.stroke();
+        ellipse(ctx, bx * u, by * u, 3.8 * u, 4.8 * u);
+        ctx.fillStyle = cols[i % cols.length];
+        ctx.fill();
+        circle(ctx, (bx - 1) * u, (by - 1.3) * u, 0.8 * u);
+        ctx.fillStyle = 'rgba(255,255,255,0.8)';
+        ctx.fill();
+      });
+      break;
+    }
+    case 'notes':
+      ctx.fillStyle = c;
+      ctx.strokeStyle = c;
+      ctx.lineWidth = 1.1 * u;
+      grid(11, (x, y, row) => {
+        ellipse(ctx, x, y + 2 * u, 1.8 * u, 1.3 * u, -0.4);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(x + 1.6 * u, y + 1.6 * u);
+        ctx.lineTo(x + 1.6 * u, y - 4 * u);
+        ctx.lineTo(x + (row % 2 ? 4 : 1.6) * u, y - (row % 2 ? 3 : 4) * u);
+        ctx.stroke();
+      });
+      break;
     case 'pastelhem':
       ['#ffb3c6', '#fff1a8', '#bde0fe', '#caffbf'].forEach((col, i) => {
         ctx.fillStyle = col;
@@ -587,6 +681,51 @@ function drawHeadExtra(ctx, u, of, t) {
       }
       break;
     }
+    case 'bunnyears':
+      for (const sx of [-1, 1]) {
+        ellipse(ctx, sx * 9 * u, -52 * u, 5 * u, 13 * u, sx * 0.18);
+        ctx.fillStyle = hc;
+        ctx.fill();
+        ctx.strokeStyle = darken(hc, 0.25);
+        ctx.stroke();
+        ellipse(ctx, sx * 9 * u, -51 * u, 2.4 * u, 9 * u, sx * 0.18);
+        ctx.fillStyle = '#ffb3c6';
+        ctx.fill();
+      }
+      break;
+    case 'bearears':
+      for (const sx of [-1, 1]) {
+        circle(ctx, sx * 17 * u, -38 * u, 6.5 * u);
+        ctx.fillStyle = hc;
+        ctx.fill();
+        circle(ctx, sx * 17 * u, -38 * u, 3 * u);
+        ctx.fillStyle = lighten(hc, 0.35);
+        ctx.fill();
+      }
+      break;
+    case 'moonclip':
+      ctx.beginPath();
+      ctx.arc(14 * u, -33 * u, 8 * u, 0, Math.PI * 2);
+      ctx.arc(18 * u, -36 * u, 6.8 * u, 0, Math.PI * 2, true);
+      ctx.fillStyle = '#ffe066';
+      ctx.fill('evenodd');
+      break;
+    case 'elfhat':
+      ctx.beginPath();
+      ctx.moveTo(-22 * u, -30 * u);
+      ctx.quadraticCurveTo(-6 * u, -62 * u, 20 * u, -58 * u);
+      ctx.quadraticCurveTo(10 * u, -46 * u, 22 * u, -30 * u);
+      ctx.closePath();
+      ctx.fillStyle = hc;
+      ctx.fill();
+      ctx.strokeStyle = darken(hc, 0.3);
+      ctx.stroke();
+      roundRectPath(ctx, -24 * u, -34 * u, 48 * u, 7 * u, 3.5 * u);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      circle(ctx, 21 * u, -58 * u, 4.5 * u);
+      ctx.fill();
+      break;
     case 'horn':
       ctx.beginPath();
       ctx.moveTo(-4.5 * u, -38 * u);

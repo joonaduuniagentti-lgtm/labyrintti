@@ -19,7 +19,7 @@ Kentät 1–12 näkyvät kokonaan ruudulla. Kentästä 13 alkaen labyrintti kasv
 
 ## Vaatekaappi
 
-Kolikoilla voi ostaa Leialle uusia mekkoja aloitusnäytön mekkonapista. Mekkoja on 21 ostettavaa (100 kolikkoa kappale) ja yksi ilmainen pinkki mekko. Osassa on päähine, siivet, viitta tai erikoinen malli, kuten tutu, pitkä juhlamekko tai merenneidon pyrstö. Jos kolikot eivät vielä riitä, näkyy palkki, joka kertoo kuinka paljon on jo säästetty. Ostetut mekot ja päällä oleva mekko säilyvät, vaikka sovelluksen sulkee, ja Leia pitää mekkoa myös pelatessa.
+Kolikoilla voi ostaa Leialle uusia mekkoja aloitusnäytön mekkonapista. Mekkoja on 35 ostettavaa (100 kolikkoa kappale) ja yksi ilmainen pinkki mekko. Osassa on päähine, siivet, viitta tai erikoinen malli, kuten tutu, pitkä juhlamekko tai merenneidon pyrstö. Jos kolikot eivät vielä riitä, näkyy palkki, joka kertoo kuinka paljon on jo säästetty. Ostetut mekot ja päällä oleva mekko säilyvät, vaikka sovelluksen sulkee, ja Leia pitää mekkoa myös pelatessa.
 
 Kaikki mekot näkee kehitystyökalusta `tools/dresses.html`. Mekot määritellään tiedostossa `js/dresses.js`.
 
